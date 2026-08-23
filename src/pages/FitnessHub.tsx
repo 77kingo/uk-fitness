@@ -1,19 +1,23 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Calculator, Flame, ShieldCheck, Sparkles } from 'lucide-react';
+import { Calculator, Flame, ShieldCheck, Sparkles, Dumbbell, Layers } from 'lucide-react';
 import { FitnessCalculator } from '../components/tools/FitnessCalculator';
 import { QuickWorkoutWOD } from '../components/tools/QuickWorkoutWOD';
+import { OneRepMaxCalculator } from '../components/tools/OneRepMaxCalculator';
+import { CustomSplitBuilder } from '../components/tools/CustomSplitBuilder';
 import { HoloMemberPass } from '../components/tools/HoloMemberPass';
 import { useAuthStore } from '../store/authStore';
 
 export const FitnessHub: React.FC = () => {
   const { user } = useAuthStore();
-  const [activeTab, setActiveTab] = useState<'calculator' | 'wod' | 'pass'>('calculator');
+  const [activeTab, setActiveTab] = useState<'calculator' | 'wod' | '1rm' | 'split' | 'pass'>('calculator');
 
   const tabs = [
-    { id: 'calculator', label: 'TDEE & Macros', icon: <Calculator className="h-4 w-4" />, desc: 'Diet & Calorie Target' },
-    { id: 'wod', label: 'WOD Interval Timer', icon: <Flame className="h-4 w-4" />, desc: 'HIIT & Circuit Timer' },
-    { id: 'pass', label: '3D VIP Pass', icon: <ShieldCheck className="h-4 w-4" />, desc: 'Digital Holographic Badge' },
+    { id: 'calculator', label: 'TDEE & Macros', icon: <Calculator className="h-4 w-4" />, desc: 'Diet & Calorie Targets' },
+    { id: 'wod', label: 'WOD Interval Timer', icon: <Flame className="h-4 w-4" />, desc: 'HIIT & Circuit Engine' },
+    { id: '1rm', label: '1RM & Barbell Math', icon: <Dumbbell className="h-4 w-4" />, desc: 'Strength & Plate Racks' },
+    { id: 'split', label: 'Custom Split Builder', icon: <Layers className="h-4 w-4" />, desc: 'Hypertrophy Routines' },
+    { id: 'pass', label: '3D VIP Pass', icon: <ShieldCheck className="h-4 w-4" />, desc: 'Digital Hologram Badge' },
   ];
 
   return (
@@ -28,16 +32,16 @@ export const FitnessHub: React.FC = () => {
           INTERACTIVE <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-neon via-lime-300 to-emerald-400">FITNESS SUITE</span>
         </h1>
         <p className="text-gray-400 text-base sm:text-lg leading-relaxed font-medium">
-          Access high-performance athletic calculators, real-time HIIT workout interval timers, and custom 3D keyless access passes.
+          Access high-performance athletic calculators, Olympic barbell loading algorithms, HIIT circuit timers, and custom training split generators.
         </p>
 
         {/* Tab Switcher Pills */}
-        <div className="flex flex-wrap justify-center gap-3 pt-6">
+        <div className="flex flex-wrap justify-center gap-2.5 pt-6">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id as any)}
-              className={`flex items-center gap-2.5 px-6 py-3.5 rounded-2xl font-black text-xs uppercase tracking-wider transition-all border ${
+              className={`flex items-center gap-2 px-5 py-3 rounded-2xl font-black text-xs uppercase tracking-wider transition-all border ${
                 activeTab === tab.id
                   ? 'bg-brand-neon text-brand-dark border-brand-neon shadow-neon-glow scale-105'
                   : 'bg-brand-dark/80 text-gray-400 border-gray-800 hover:text-white hover:border-gray-700'
@@ -53,19 +57,31 @@ export const FitnessHub: React.FC = () => {
       {/* Active Tab Component */}
       <section>
         {activeTab === 'calculator' && (
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
+          <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}>
             <FitnessCalculator />
           </motion.div>
         )}
 
         {activeTab === 'wod' && (
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
+          <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}>
             <QuickWorkoutWOD />
           </motion.div>
         )}
 
+        {activeTab === '1rm' && (
+          <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}>
+            <OneRepMaxCalculator />
+          </motion.div>
+        )}
+
+        {activeTab === 'split' && (
+          <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}>
+            <CustomSplitBuilder />
+          </motion.div>
+        )}
+
         {activeTab === 'pass' && (
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
+          <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}>
             <HoloMemberPass initialName={user?.fullName || 'Apex Athlete'} />
           </motion.div>
         )}

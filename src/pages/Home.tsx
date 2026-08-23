@@ -8,6 +8,7 @@ import { GymVibeMeter } from '../components/home/GymVibeMeter';
 import { GymRadioPlayer } from '../components/home/GymRadioPlayer';
 import { PeakHoursHeatmap } from '../components/home/PeakHoursHeatmap';
 import { TransformationShowcase } from '../components/home/TransformationShowcase';
+import { GymFloorTour } from '../components/home/GymFloorTour';
 import { Testimonials } from '../components/home/Testimonials';
 
 interface HomeProps {
@@ -109,7 +110,7 @@ export const Home: React.FC<HomeProps> = ({ onOpenAuth }) => {
             <Link to="/tools" className="w-full sm:w-auto">
               <Button variant="cyber" size="lg" className="w-full gap-2 font-black">
                 <Sparkles className="h-4 w-4 text-brand-neon" />
-                <span>Interactive Fitness Hub</span>
+                <span>Interactive Fitness Suite</span>
               </Button>
             </Link>
 
@@ -151,7 +152,12 @@ export const Home: React.FC<HomeProps> = ({ onOpenAuth }) => {
         </div>
       </section>
 
-      {/* 3. Class Matchmaker & Vibe Meter Section */}
+      {/* 3. Interactive Spatial Gym Floor & Architecture Tour */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <GymFloorTour />
+      </section>
+
+      {/* 4. Class Matchmaker & Vibe Meter Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[80%] h-px bg-gradient-to-r from-transparent via-brand-neon/30 to-transparent" />
         
@@ -173,12 +179,12 @@ export const Home: React.FC<HomeProps> = ({ onOpenAuth }) => {
         </div>
       </section>
 
-      {/* 4. Interactive Transformation Showcase with Drag Comparison */}
+      {/* 5. Interactive Transformation Showcase with Drag Comparison */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <TransformationShowcase />
       </section>
 
-      {/* 5. Key Programs Section */}
+      {/* 6. Key Programs Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-gray-900 pt-20" aria-label="Key Programs">
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
           <span className="text-brand-neon text-sm font-extrabold uppercase tracking-widest">Our Programs</span>
@@ -223,7 +229,7 @@ export const Home: React.FC<HomeProps> = ({ onOpenAuth }) => {
         </div>
       </section>
 
-      {/* 6. Interactive Fitness Suite Callout Banner */}
+      {/* 7. Interactive Fitness Suite Callout Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="glass-card rounded-3xl p-8 sm:p-14 border border-brand-neon/30 bg-gradient-to-r from-brand-dark via-zinc-950 to-brand-dark relative overflow-hidden text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-8 shadow-2xl">
           <div className="space-y-3 max-w-xl">
@@ -232,10 +238,10 @@ export const Home: React.FC<HomeProps> = ({ onOpenAuth }) => {
               <span>Free Athlete Tools</span>
             </div>
             <h3 className="text-3xl sm:text-4xl font-black text-white uppercase tracking-tight">
-              Test Your Fitness Metrics & WOD Timer
+              Test Your Fitness Metrics, 1RM & Splits
             </h3>
             <p className="text-gray-400 text-sm leading-relaxed">
-              Calculate your exact TDEE macro targets, run customizable interval HIIT circuits, and generate your 3D digital holographic member pass.
+              Calculate your exact TDEE calories, Olympic barbell 1RM percentages, run customizable HIIT timers, and generate your 3D digital holographic pass.
             </p>
           </div>
 
@@ -248,7 +254,7 @@ export const Home: React.FC<HomeProps> = ({ onOpenAuth }) => {
         </div>
       </section>
 
-      {/* 7. Luxury Callout Banner */}
+      {/* 8. Luxury Callout Banner */}
       <section className="relative py-24 bg-brand-accent/20 border-y border-gray-900 overflow-hidden" aria-label="Gym Membership Banner">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-6">
           <h2 className="text-3xl sm:text-5xl font-black text-white uppercase tracking-tight">
@@ -267,7 +273,7 @@ export const Home: React.FC<HomeProps> = ({ onOpenAuth }) => {
         </div>
       </section>
 
-      {/* 8. Testimonials Slider */}
+      {/* 9. Testimonials Slider */}
       <Testimonials />
     </div>
   );
